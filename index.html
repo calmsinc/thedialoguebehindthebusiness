@@ -36,7 +36,7 @@
         --radius: 18px;
         --shadow: 0 10px 30px rgba(42, 22, 80, .12);
       }
-      @media (prefers-color-scheme: dark) {
+      @media all {
         :root {
           --bg: #120b24;
           --ink: #f0ebfa;
@@ -99,7 +99,7 @@
       .nav-in a.active:not(.nav-cta) { color: var(--ink); background: var(--sky); }
       .nav-in a.nav-cta.active { box-shadow: inset 0 0 0 2px var(--gold); }
       .nav-in a.nav-cta { background: var(--navy); color: #ffd98a; border: 1px solid rgba(237, 169, 33, .6); margin-left: auto; }
-      @media (prefers-color-scheme: dark) { .nav-in a.nav-cta { background: var(--gold); color: var(--gold-ink); border-color: transparent; } }
+      @media all { .nav-in a.nav-cta { background: var(--gold); color: var(--gold-ink); border-color: transparent; } }
       @media (max-width: 600px) {
         .nav-in { flex-wrap: wrap; overflow-x: visible; padding: 6px 12px; row-gap: 2px; }
         .nav-in a { padding: 8px 10px; font-size: .9rem; }
@@ -164,7 +164,7 @@
       .tag-teal { background: #e9defa; color: #46248a; }
       .tag-gold { background: #fceecd; color: #6d4a05; }
       .tag-sky { background: var(--sky); color: var(--sky-ink); }
-      @media (prefers-color-scheme: dark) {
+      @media all {
         .tag-coral { background: #33205e; color: #d3bdfb; }
         .tag-teal { background: #2a1a52; color: #cdbcf5; }
         .tag-gold { background: #46350a; color: #ffd98a; }
@@ -250,7 +250,7 @@
         background: #fceecd; color: #6d4a05;
         font-weight: 800; font-size: .82rem; padding: 6px 12px; border-radius: 999px;
       }
-      @media (prefers-color-scheme: dark) { .soon-badge { background: #46350a; color: #ffd98a; } }
+      @media all { .soon-badge { background: #46350a; color: #ffd98a; } }
 
       /* Guest form */
       .guest-grid { display: grid; gap: 30px; align-items: start; }
@@ -281,10 +281,10 @@
       }
       .field .hint { font-size: .86rem; color: var(--ink-soft); margin-top: 6px; }
       .form-error { display: none; background: #fde3dc; color: #8f2d14; font-weight: 700; border-radius: 12px; padding: 12px 16px; }
-      @media (prefers-color-scheme: dark) { .form-error { background: #4a2119; color: #ffb59f; } }
+      @media all { .form-error { background: #4a2119; color: #ffb59f; } }
       .form-error.show { display: block; }
       .form-success { display: none; background: #d5efec; color: #0a4f4a; font-weight: 700; border-radius: 12px; padding: 12px 16px; }
-      @media (prefers-color-scheme: dark) { .form-success { background: #0d3833; color: #8fe3da; } }
+      @media all { .form-success { background: #0d3833; color: #8fe3da; } }
       .form-success.show { display: block; }
       .form-note { font-size: .88rem; color: var(--ink-soft); text-align: center; margin-top: -6px; overflow-wrap: anywhere; }
       .btn-teal { background: linear-gradient(180deg, #3a2066, var(--navy)); color: #ffd98a; border: 1px solid var(--gold); width: 100%; }
@@ -302,7 +302,7 @@
       }
       .pitch-actions { display: flex; flex-wrap: wrap; gap: 10px; }
       .btn-navy { background: var(--navy); color: #fff; }
-      @media (prefers-color-scheme: dark) { .btn-navy { background: var(--gold); color: var(--gold-ink); } }
+      @media all { .btn-navy { background: var(--gold); color: var(--gold-ink); } }
       .btn-ghost { background: transparent; border: 2px solid currentColor; color: inherit; }
 
       /* Follow */
@@ -334,7 +334,7 @@
       .contact-card p { color: var(--ink-soft); font-size: .95rem; overflow-wrap: anywhere; }
       .contact-card .c-go { margin-top: 8px; font-weight: 800; font-size: .95rem; color: var(--purple); }
       .contact-card .c-go.soon { color: #8a5a12; }
-      @media (prefers-color-scheme: dark) { .contact-card .c-go.soon { color: #ffd98a; } }
+      @media all { .contact-card .c-go.soon { color: #ffd98a; } }
       .ico-tiktok { background: #111111; }
       .ico-mail { background: #5b2ea6; }
       .ico-instagram { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888); }
