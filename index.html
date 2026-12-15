@@ -258,8 +258,41 @@
         .guest-card.featured .guest-body { padding: 30px 34px 34px; }
       }
       .guest-card .g-business { color: var(--ink); font-weight: 800; font-size: 1rem; margin-top: 2px; overflow-wrap: anywhere; }
-      .g-bio-full { margin-top: 16px; display: grid; gap: 14px; }
-      .g-bio-full p { color: var(--ink-soft); font-size: .99rem; }
+      /* Collapsed guest bio: lead paragraph cropped to three lines with an
+         ellipsis, the rest behind a Read more / Read less arrow button.
+         Reusable on every guest card — see the note under the guest list. */
+      .g-bio { margin-top: 16px; }
+      .g-bio p { color: var(--ink-soft); font-size: .99rem; }
+      .g-bio[data-expanded="false"] .g-bio-lead {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+      }
+      .g-bio-rest { display: grid; gap: 14px; margin-top: 14px; }
+      .g-bio-rest[hidden] { display: none; }
+      .g-bio-toggle {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; margin-top: 14px; padding: 9px 18px;
+        border-radius: 999px; border: 2px solid var(--gold);
+        background: rgba(237, 169, 33, .08); color: #ffe9b0;
+        font-family: inherit; font-size: .95rem; font-weight: 800;
+        cursor: pointer;
+      }
+      .g-bio-toggle:hover, .g-bio-toggle:focus-visible { background: var(--sky); }
+      .g-bio-toggle:active { transform: scale(.98); }
+      .g-bio-toggle svg {
+        width: 16px; height: 16px; fill: none; flex: 0 0 auto;
+        stroke: currentColor; stroke-width: 2.5;
+        stroke-linecap: round; stroke-linejoin: round;
+        transition: transform .2s ease;
+      }
+      .g-bio[data-expanded="true"] .g-bio-toggle svg { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) {
+        .g-bio-toggle svg { transition: none; }
+        .g-bio-toggle:active { transform: none; }
+      }
       .guest-card {
         background: var(--card); border: 1px solid var(--line);
         border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
@@ -492,6 +525,13 @@
       @media (prefers-reduced-motion: reduce) { .toast { transition: none; } .btn, .platform { transition: none; } }
       :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
     </style>
+    <noscript>
+      <style>
+        .g-bio[data-expanded="false"] .g-bio-lead { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+        .g-bio-rest[hidden] { display: grid; }
+        .g-bio-toggle { display: none; }
+      </style>
+    </noscript>
   </head>
   <body>
     <!-- Gold podcast mic artwork, reused by the drifting mics on alternating sections -->
@@ -744,13 +784,19 @@
               <p class="g-role">Lawyer/Partner &amp; HR/OD Strategist</p>
               <p class="g-business">TanaMSession.com · TMS Legal Advisory</p>
               <span class="g-specialty">Kigali, Rwanda</span>
-              <div class="g-bio-full">
-              <p>Dr. Tana M. Session is the CEO and Founder of TanaMSession.com, a certified Women-Owned Small Business (WOSB), Economically Disadvantaged Women-Owned Small Business (EDWOSB), and Women Minority Business Enterprise (WMBE) with over 35 years of Human Resources experience. Dr. Session is a recognized cultural transformation architect, specializing in facilitated experiences and leadership and organizational development with a particular focus on addressing DEIB, incivility, and polarization in the workplace. She believes courageous and inclusive leadership is a necessary ingredient for organizational success.</p>
+              <div class="g-bio" data-expanded="false">
+              <p class="g-bio-lead">Dr. Tana M. Session is the CEO and Founder of TanaMSession.com, a certified Women-Owned Small Business (WOSB), Economically Disadvantaged Women-Owned Small Business (EDWOSB), and Women Minority Business Enterprise (WMBE) with over 35 years of Human Resources experience. Dr. Session is a recognized cultural transformation architect, specializing in facilitated experiences and leadership and organizational development with a particular focus on addressing DEIB, incivility, and polarization in the workplace. She believes courageous and inclusive leadership is a necessary ingredient for organizational success.</p>
+              <div class="g-bio-rest" id="bio-tana-session" hidden>
               <p>She has spent 10 years as the top Human Resources executive for both domestic and international organizations where she led various change initiatives and up-leveled entire departments, including talent, systems, and operations. She has partnered with hi-tech start-ups and fast-growth companies as well as McDonald&#x27;s, Creed Perfumery, Interscope Geffen A&amp;M Records, Spotify, HOORAE, City of Richmond, Federal Executive Board, Department of Health &amp; Human Services, NASA and many other multi-national for-profit &amp; not for profit organizations and government agencies.</p>
               <p>Dr. Session is an international speaker who has spoken at professional events throughout the U.S. as well as Africa, Bangkok, Dominican Republic, Cuba, and Jamaica. She holds a Juris Doctor/JD degree, an undergraduate degree in Business Administration, an MBA in Organizational Psychology &amp; Development, and an Honorary Doctorate (PhD) degree in Philosophy/Humane Letters in recognition of her work in Organizational Development and Human Resources. Recognized by the University of Phoenix as one of its Distinguished Alumni of Southern California, Tana also joined the team of UCLA Extension and California State University – Long Beach as an Instructor/Adjunct Professor. In 2019, Tana was selected as the only MBA alumni in American InterContinental University’s history to speak as the keynote speaker for the commencement ceremony where she shared a powerful message to over 7,000 attendees in Houston and Atlanta.</p>
               <p>Tana has been recognized as a “Top Company Culture Consultant” by Fond.co, “Top Employer Branding Expert” by Eightfold.ai, and a Huffington Post “Top Female Expert to Follow.” Tana is the official LinkedIn Learning expert for Recruiting, Organizational Development, and Performance Management, and was also recognized by Forbes as a “Next 1000.” Additionally, her business was recognized by Design Rush as a &quot;Top 5 California Business Consulting Firm&quot; and a &quot;Top 10 California HR Outsourcing Company,&quot; and CORE Magazine/USA Today recognized her as &quot;CORE 100 Most Influential Blacks Today.&quot; Tana was also selected as the winner for the 2024 “Business Hall of Fame” from Los Angeles Awards in the category of Human Resource Consulting, and a confirmed speaker at the 2023 SXSW conference.</p>
               <p>Tana is the author of multiple books, including the #1 Best-seller Get Your Career Life in Order. Tana is a recognized media contributor and has been a contributing writer for Forbes.com, Entrepreneur, Thrive Global and BlackEnterprise.com, and has been featured in LA Voyager, Huffington Post, Essence Magazine, Savoy Magazine, Sheen Magazine, and on various local news, syndicated radio, television, and podcast shows.</p>
               <p>In her free time, Tana likes to travel, participate in high adrenaline adventures, and spend time with family and friends.</p>
+              </div>
+              <button type="button" class="g-bio-toggle" aria-expanded="false" aria-controls="bio-tana-session">
+                <span class="g-bio-toggle-label">Read more</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" /></svg>
+              </button>
               </div>
               <div class="g-links">
                 <a href="https://TanaMSession.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 6h-3a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 19.9 8zM12 4.1c.9 1.2 1.9 3.2 2.3 3.9H9.7C10.1 7.3 11.1 5.3 12 4.1zM4.1 8a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 7.1 8h-3zM4.1 16h3c.3 1.4.8 2.6 1.3 3.6A8 8 0 0 1 4.1 16zm7.9 3.9c-.9-1.2-1.9-3.2-2.3-3.9h4.6c-.4.7-1.4 2.7-2.3 3.9zm3.6-.3c.5-1 1-2.2 1.3-3.6h3a8 8 0 0 1-4.3 3.6zM20.3 14H17c-.1-.8-.3-1.6-.5-2.3.2-.7.4-1.5.5-2.3h3.3c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM15 14H9c-.1-.8-.2-1.5-.2-2.3S8.9 10.2 9 9.4h6c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM7 14H3.7c-.1-.8-.2-1.5-.2-2.3s.1-1.5.2-2.3H7c.1.8.3 1.6.5 2.3C7.3 12.4 7.1 13.2 7 14z"/></svg>TanaMSession.com</a>
@@ -769,7 +815,13 @@
              completed the form and said yes to being listed. Copy the card
              above, swap in their picture (if they provided one), name,
              title, business, bio exactly as they submitted it, and only
-             the public links they gave. No recording or release date.
+             the public links they gave. Keep the collapsed-bio pattern:
+             first bio paragraph in .g-bio-lead (cropped to three lines),
+             the remaining paragraphs in .g-bio-rest with a unique id that
+             the Read more button's aria-controls points to. When a second
+             guest goes up, remove "single" from .guest-list and "featured"
+             from the cards so they sit side by side. No recording or
+             release date.
              Add the listen link once their episode airs:
              <a class="g-listen" href="[episode link]">Listen to the episode →</a>
         -->
@@ -1020,6 +1072,20 @@
         tick();
         setInterval(tick, 1000);
       })();
+
+      // Guest bios: cropped to a few lines, Read more expands the full bio.
+      // Generic — every card with a .g-bio-toggle gets the same behavior.
+      document.querySelectorAll('.g-bio-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var bio = btn.closest('.g-bio');
+          var rest = document.getElementById(btn.getAttribute('aria-controls'));
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (bio) bio.setAttribute('data-expanded', String(!expanded));
+          if (rest) rest.hidden = expanded;
+          btn.querySelector('.g-bio-toggle-label').textContent = expanded ? 'Read more' : 'Read less';
+        });
+      });
 
       // Toast for placeholder links
       var toastTimer;
