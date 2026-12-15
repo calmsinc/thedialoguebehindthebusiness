@@ -258,7 +258,7 @@
         .guest-card.featured .guest-body { padding: 30px 34px 34px; }
       }
       .guest-card .g-business { color: var(--ink); font-weight: 800; font-size: 1rem; margin-top: 2px; overflow-wrap: anywhere; }
-      /* Collapsed guest bio: lead paragraph cropped to three lines with an
+      /* Collapsed guest bio: lead paragraph cropped to nine lines with an
          ellipsis, the rest behind a Read more / Read less arrow button.
          Reusable on every guest card — see the note under the guest list. */
       .g-bio { margin-top: 16px; }
@@ -266,8 +266,8 @@
       .g-bio[data-expanded="false"] .g-bio-lead {
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
+        -webkit-line-clamp: 9;
+        line-clamp: 9;
         overflow: hidden;
       }
       .g-bio-rest { display: grid; gap: 14px; margin-top: 14px; }
@@ -316,15 +316,49 @@
         padding: 7px 13px; border-radius: 999px;
       }
       .g-intro { color: var(--ink-soft); font-size: .99rem; margin-top: 14px; }
-      .g-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-      .g-links a {
-        display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
-        padding: 9px 16px; border-radius: 999px;
-        border: 2px solid var(--line); background: var(--bg);
-        font-weight: 800; font-size: .92rem; text-decoration: none; color: var(--ink);
+      /* Guest public links: two compact side-by-side columns — the first
+         two links fill the left column, the next two the right — with the
+         rows aligned across both columns. Each link is an oval pill with
+         fully rounded ends. Reusable on every guest card. */
+      .g-links {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        grid-template-rows: repeat(2, auto);
+        grid-auto-flow: column;
+        align-items: stretch;
+        column-gap: 12px; row-gap: 6px; margin-top: 16px;
       }
-      .g-links a:hover, .g-links a:focus-visible { border-color: var(--gold); background: var(--sky); }
-      .g-links svg { width: 17px; height: 17px; fill: currentColor; flex: 0 0 auto; }
+      .g-links a {
+        display: flex; align-items: center; justify-content: center;
+        gap: 6px; width: 100%;
+        min-height: 30px; max-width: 100%; min-width: 0;
+        padding: 3px 12px; border-radius: 999px;
+        background: rgba(42, 28, 78, .55);
+        border: 1px solid rgba(201, 174, 245, .38);
+        font-weight: 800; font-size: .86rem; line-height: 1.15;
+        text-align: center;
+        text-decoration: none; color: var(--ink); overflow-wrap: anywhere;
+      }
+      .g-links a span { min-width: 0; overflow-wrap: anywhere; }
+      .g-links a:hover, .g-links a:focus-visible {
+        background: var(--sky); color: #ffe9b0;
+        border-color: rgba(237, 169, 33, .65);
+      }
+      .g-links svg { width: 13px; height: 13px; fill: var(--gold); flex: 0 0 auto; }
+      /* Narrow phones: keep the two columns side by side, just smaller —
+         labels shrink and wrap cleanly inside their pills instead of
+         stacking all four. */
+      @media (max-width: 520px) {
+        .g-links {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr);
+          column-gap: 8px; row-gap: 6px;
+        }
+        .g-links a {
+          font-size: clamp(.66rem, 3vw, .76rem); gap: 4px; min-height: 28px;
+          padding: 2px 6px;
+        }
+        .g-links svg { width: 11px; height: 11px; }
+      }
       .guests-cta { text-align: center; margin-top: 34px; }
       .guests-cta p { color: var(--ink-soft); margin-bottom: 16px; }
       .guest-bio { margin-top: 10px; }
@@ -799,10 +833,10 @@
               </button>
               </div>
               <div class="g-links">
-                <a href="https://TanaMSession.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 6h-3a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 19.9 8zM12 4.1c.9 1.2 1.9 3.2 2.3 3.9H9.7C10.1 7.3 11.1 5.3 12 4.1zM4.1 8a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 7.1 8h-3zM4.1 16h3c.3 1.4.8 2.6 1.3 3.6A8 8 0 0 1 4.1 16zm7.9 3.9c-.9-1.2-1.9-3.2-2.3-3.9h4.6c-.4.7-1.4 2.7-2.3 3.9zm3.6-.3c.5-1 1-2.2 1.3-3.6h3a8 8 0 0 1-4.3 3.6zM20.3 14H17c-.1-.8-.3-1.6-.5-2.3.2-.7.4-1.5.5-2.3h3.3c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM15 14H9c-.1-.8-.2-1.5-.2-2.3S8.9 10.2 9 9.4h6c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM7 14H3.7c-.1-.8-.2-1.5-.2-2.3s.1-1.5.2-2.3H7c.1.8.3 1.6.5 2.3C7.3 12.4 7.1 13.2 7 14z"/></svg>TanaMSession.com</a>
-                <a href="https://TMSLegalAdvisory.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 6h-3a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 19.9 8zM12 4.1c.9 1.2 1.9 3.2 2.3 3.9H9.7C10.1 7.3 11.1 5.3 12 4.1zM4.1 8a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 7.1 8h-3zM4.1 16h3c.3 1.4.8 2.6 1.3 3.6A8 8 0 0 1 4.1 16zm7.9 3.9c-.9-1.2-1.9-3.2-2.3-3.9h4.6c-.4.7-1.4 2.7-2.3 3.9zm3.6-.3c.5-1 1-2.2 1.3-3.6h3a8 8 0 0 1-4.3 3.6zM20.3 14H17c-.1-.8-.3-1.6-.5-2.3.2-.7.4-1.5.5-2.3h3.3c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM15 14H9c-.1-.8-.2-1.5-.2-2.3S8.9 10.2 9 9.4h6c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM7 14H3.7c-.1-.8-.2-1.5-.2-2.3s.1-1.5.2-2.3H7c.1.8.3 1.6.5 2.3C7.3 12.4 7.1 13.2 7 14z"/></svg>TMSLegalAdvisory.com</a>
-                <a href="https://www.linkedin.com/in/drtanamsession/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
-                <a href="https://www.tiktok.com/@TanaTaneJD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>TikTok @TanaTaneJD</a>
+                <a href="https://TanaMSession.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 6h-3a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 19.9 8zM12 4.1c.9 1.2 1.9 3.2 2.3 3.9H9.7C10.1 7.3 11.1 5.3 12 4.1zM4.1 8a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 7.1 8h-3zM4.1 16h3c.3 1.4.8 2.6 1.3 3.6A8 8 0 0 1 4.1 16zm7.9 3.9c-.9-1.2-1.9-3.2-2.3-3.9h4.6c-.4.7-1.4 2.7-2.3 3.9zm3.6-.3c.5-1 1-2.2 1.3-3.6h3a8 8 0 0 1-4.3 3.6zM20.3 14H17c-.1-.8-.3-1.6-.5-2.3.2-.7.4-1.5.5-2.3h3.3c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM15 14H9c-.1-.8-.2-1.5-.2-2.3S8.9 10.2 9 9.4h6c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM7 14H3.7c-.1-.8-.2-1.5-.2-2.3s.1-1.5.2-2.3H7c.1.8.3 1.6.5 2.3C7.3 12.4 7.1 13.2 7 14z"/></svg><span>TanaMSession.com</span></a>
+                <a href="https://TMSLegalAdvisory.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 6h-3a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 19.9 8zM12 4.1c.9 1.2 1.9 3.2 2.3 3.9H9.7C10.1 7.3 11.1 5.3 12 4.1zM4.1 8a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 7.1 8h-3zM4.1 16h3c.3 1.4.8 2.6 1.3 3.6A8 8 0 0 1 4.1 16zm7.9 3.9c-.9-1.2-1.9-3.2-2.3-3.9h4.6c-.4.7-1.4 2.7-2.3 3.9zm3.6-.3c.5-1 1-2.2 1.3-3.6h3a8 8 0 0 1-4.3 3.6zM20.3 14H17c-.1-.8-.3-1.6-.5-2.3.2-.7.4-1.5.5-2.3h3.3c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM15 14H9c-.1-.8-.2-1.5-.2-2.3S8.9 10.2 9 9.4h6c.1.8.2 1.5.2 2.3s-.1 1.5-.2 2.3zM7 14H3.7c-.1-.8-.2-1.5-.2-2.3s.1-1.5.2-2.3H7c.1.8.3 1.6.5 2.3C7.3 12.4 7.1 13.2 7 14z"/></svg><span>TMSLegalAdvisory.com</span></a>
+                <a href="https://www.linkedin.com/in/drtanamsession/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.8V1.7C24 .8 23.2 0 22.2 0z"/></svg><span>LinkedIn</span></a>
+                <a href="https://www.tiktok.com/@TanaTaneJD" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg><span>TikTok @TanaTaneJD</span></a>
               </div>
             </div>
           </article>
@@ -816,9 +850,11 @@
              above, swap in their picture (if they provided one), name,
              title, business, bio exactly as they submitted it, and only
              the public links they gave. Keep the collapsed-bio pattern:
-             first bio paragraph in .g-bio-lead (cropped to three lines),
+             first bio paragraph in .g-bio-lead (cropped to nine lines),
              the remaining paragraphs in .g-bio-rest with a unique id that
-             the Read more button's aria-controls points to. When a second
+             the Read more button's aria-controls points to. Public links go
+             in .g-links as two compact side-by-side columns: the first two
+             links fill the left column, the next two the right. When a second
              guest goes up, remove "single" from .guest-list and "featured"
              from the cards so they sit side by side. No recording or
              release date.
