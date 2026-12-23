@@ -25,7 +25,10 @@ on Dec 23, 2026, when an out-of-date staging copy was published).
    Tonya Scott — with embedded bytes matching the artifact's `assets/`.
 3. `og:image` still points at `og-image.jpg`, and that file is untouched.
 
-The `guest-card-guard` GitHub Actions workflow re-checks all three on every
-push to `main` and fails loudly if any regress. After pushing, open the live
+Run `python3 scripts/guest-card-guard.py` in this repo before every push —
+it re-checks all three and fails loudly if any regress. (A GitHub Actions
+workflow version is staged at `.github/workflows/guest-card-guard.yml` in the
+canonical staging folder; the Muse GitHub App lacks workflow-write permission,
+so it could not be pushed on Dec 23, 2026.) After pushing, open the live
 Guests page (https://thedialoguebehindthebusiness.com/#guests) and confirm
 Joe's rectangular card and all guest photos before calling it done.
