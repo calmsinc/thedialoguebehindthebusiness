@@ -289,6 +289,10 @@
          bio, and public links. Cards appear in the order guests sent
          their information — earliest first, new guests appended. */
       #guests { background: var(--tint); }
+      /* Guest cards run a little wider than the other pages so the
+         website pills below have room for a full .com address on one
+         line — both cards widen equally, keeping the row symmetrical. */
+      #guests .wrap { max-width: 1160px; }
       .guests-reserved {
         background: linear-gradient(180deg, var(--navy), var(--navy-deep));
         color: #f4f6fc; text-align: center;
@@ -402,7 +406,7 @@
         padding: 7px 13px; border-radius: 999px;
         box-shadow: 0 6px 16px rgba(0,0,0,.3);
       }
-      .guest-body { display: flex; flex-direction: column; flex: 1 0 auto; padding: 22px 24px 24px; }
+      .guest-body { display: flex; flex-direction: column; flex: 1 0 auto; padding: 22px 20px 24px; }
       .guest-card h3 { font-size: 1.55rem; margin-bottom: 4px; }
       .guest-card .g-role { color: var(--purple); font-weight: 700; font-size: 1rem; }
       /* Same specialty panel on every card — a full-width rounded panel,
@@ -418,14 +422,17 @@
       /* Guest public links: two compact side-by-side columns — the first
          two links fill the left column, the next two the right — with the
          rows aligned across both columns. Each link is an oval pill with
-         fully rounded ends. Reusable on every guest card. */
+         fully rounded ends. The left column runs longer than the right
+         so a website address keeps its .com on the same line instead of
+         wrapping underneath; both columns stay in the same two aligned
+         rows on every card. Reusable on every guest card. */
       .g-links {
         display: grid;
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
         grid-template-rows: repeat(2, auto);
         grid-auto-flow: column;
         align-items: stretch;
-        column-gap: 12px; row-gap: 6px;
+        column-gap: 10px; row-gap: 6px;
         /* Links sit at the foot of the card, so cards in a row line up
            at the bottom as well as the top. */
         margin-top: auto; padding-top: 16px;
@@ -434,29 +441,43 @@
         display: flex; align-items: center; justify-content: center;
         gap: 6px; width: 100%;
         min-height: 30px; max-width: 100%; min-width: 0;
-        padding: 3px 12px; border-radius: 999px;
+        padding: 3px 10px; border-radius: 999px;
         background: rgba(42, 28, 78, .55);
         border: 1px solid rgba(201, 174, 245, .38);
-        font-weight: 800; font-size: .86rem; line-height: 1.15;
+        font-weight: 800; font-size: .85rem; line-height: 1.15;
         text-align: center;
         text-decoration: none; color: var(--ink); overflow-wrap: anywhere;
       }
       .g-links a span { min-width: 0; overflow-wrap: anywhere; }
+      /* The first two links are the guest's websites: their address —
+         .com included — always stays on one line inside its pill. */
+      .g-links a:nth-child(-n+2) span { white-space: nowrap; overflow-wrap: normal; }
       .g-links a:hover, .g-links a:focus-visible {
         background: var(--sky); color: #ffe9b0;
         border-color: rgba(237, 169, 33, .65);
       }
       .g-links svg { width: 13px; height: 13px; fill: var(--gold); flex: 0 0 auto; }
-      /* Narrow phones: keep the two columns side by side, just smaller —
-         labels shrink and wrap cleanly inside their pills instead of
-         stacking all four. */
+      /* Two cards side by side but not yet full width: the pills keep
+         their longer left column and the labels step down a size, so
+         the .com still fits on one line. */
+      @media (min-width: 720px) and (max-width: 1023px) {
+        .guest-body { padding-left: 16px; padding-right: 16px; }
+        .g-links { grid-template-columns: minmax(0, 1.7fr) minmax(0, .95fr); }
+        .g-links a { font-size: .76rem; padding-left: 8px; padding-right: 8px; }
+      }
+      /* Narrow phones: keep the two columns side by side — the card
+         uses more of the screen width and the website column stays the
+         longer of the two, so the .com fits without wrapping while the
+         rows stay aligned. */
       @media (max-width: 520px) {
+        #guests .wrap { padding-left: 14px; padding-right: 14px; }
+        .guest-body { padding-left: 16px; padding-right: 16px; }
         .g-links {
-          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr);
+          grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
           column-gap: 8px; row-gap: 6px;
         }
         .g-links a {
-          font-size: clamp(.66rem, 3vw, .76rem); gap: 4px; min-height: 28px;
+          font-size: clamp(.68rem, 3.1vw, .78rem); gap: 4px; min-height: 28px;
           padding: 2px 6px;
         }
         .g-links svg { width: 11px; height: 11px; }
