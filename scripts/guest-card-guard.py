@@ -11,6 +11,7 @@ checks = {
     "no JS name-card placeholder": 'class="g-name-card"' not in html,
     "five guest photos": html.count('class="guest-photo"') == 5,
     "Martin photo present": "Martin Taylor II" in html and "Martin Taylor Funeral Home" in html,
+    "Martin Photo B no-tie present": "hand on the brim, in a sweater and blazer" in html,
     "Martin Facebook oval present": html.count("https://www.facebook.com/MartinTaylorFuneralHome") == 1,
     "Joe approved specialty present": "4th and 1 Mobile Services is a professional mobile service provider in legal, real estate, transportation, and media marketing — home of 4thand1Flow.app." in html,
     "Joe full specialty behind Read more": "provides top tier award winning mobile service" in html,

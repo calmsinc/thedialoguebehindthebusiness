@@ -23,7 +23,7 @@ on Dec 23, 2026, when an out-of-date staging copy was published).
    `.guest-photo` frame as the other guests — rounded corners, no gold
    border — never the old JS name-card placeholder. His approved v5 card (Dec 24, 2026): shortened specialty in the rounded-corner .g-specialty panel, complete bio lead, full original specialty + remaining bio behind Read more, four oval links (4thand1flow.app, 4thand1mobile.com, Instagram, LinkedIn).
 2. Every guest photo is present — Dr. Tana M. Session, Greta Merritt,
-   Tonya Scott, Joseph D. Smith, Martin Taylor II (Photo A only, approved
+   Tonya Scott, Joseph D. Smith, Martin Taylor II (Photo B only — sweater/blazer, no tie, approved
    Dec 24, 2026, with Facebook oval to
    facebook.com/MartinTaylorFuneralHome) — with embedded bytes matching the
    artifact's `assets/`.
