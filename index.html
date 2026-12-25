@@ -167,7 +167,7 @@
         gap: 4px 48px; margin-top: 30px;
       }
       .hero-actions .hero-ctas { margin-top: 0; }
-      .hero-actions .countdown { margin-top: 0; }
+      .hero-actions .countdown { margin-top: 14px; } /* timer brought down a little */
       .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -179,7 +179,7 @@
       .btn:active { transform: scale(.98); }
       .btn-gold { background: linear-gradient(180deg, #f8cd66, var(--gold)); color: var(--gold-ink); box-shadow: 0 8px 20px rgba(237, 169, 33, .35); }
       .btn-outline { background: rgba(237, 169, 33, .08); color: #ffe9b0; border: 2px solid var(--gold); }
-      .countdown { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
+      .countdown { display: flex; gap: 10px; margin-top: 44px; flex-wrap: wrap; }
       .cd-cell {
         background: var(--navy-deep); border: 1px solid #4a2f7d;
         border-radius: 14px; padding: 10px 6px; min-width: 74px; text-align: center;
@@ -613,10 +613,30 @@
       footer {
         background: linear-gradient(180deg, var(--navy), var(--navy-deep));
         border-top: 3px solid var(--gold);
-        padding: 40px 0 48px; color: #cfc2ea;
+        margin-top: -6px; /* v9: gold bar raised further, closer to countdown */
+        padding: 30px 0 60px; color: #b8a9d9; /* scripture brought up closer to the gold bar */
       }
       footer .f-in { display: grid; gap: 8px; }
       footer strong { color: var(--gold); font-family: "Bricolage Grotesque", sans-serif; font-size: 1.15rem; }
+      /* Verse in the freed footer space: gold top line kept, repeated
+         title, platform, and hosted-by lines removed. Verse brought
+         down a touch to match the footer's own text scale — smaller,
+         softer, lighter — so it flows calmly and evenly on phone and
+         desktop instead of standing out. */
+      /* v6: a little bigger — verse uses nearly full phone width
+         (8px each side instead of 20px) with slightly tighter
+         letter-spacing, keeping exactly two long lines. */
+      /* v8: scripture + location noticeably bigger. Two lines forced
+         ~8px type on a phone, so verse now runs three long wide lines
+         at ~12px on a 390px phone (condensed slightly, full width). */
+      /* v10: scripture centered — verse lines and location center-aligned
+         with balanced side margins; gold bar, type size, and location
+         on its own last line kept from v9. */
+      footer .f-verse { margin: 0 -12px; max-width: none; padding: 0; text-align: center; }
+      footer .f-verse p { font-style: italic; font-weight: 400; color: #cfc2ea; font-size: clamp(9.5px, calc((100vw - 16px) / 30.5), 18px); line-height: 1.65; letter-spacing: -0.02em; text-align: center; transform: scaleX(.88); transform-origin: center center; width: 113.6%; margin-left: -6.8%; }
+      footer .f-verse .v-line { display: block; white-space: nowrap; text-align: center; }
+      footer .f-verse cite { font-style: normal; font-weight: 700; font-size: 1em; color: var(--gold); opacity: .95; white-space: nowrap; }
+      footer .f-verse .v-cite-line { display: block; text-align: center; margin-top: 6px; }
 
       /* Little gold mics drifting freely across the whole page — hero plaque included, then every section,
          the way leaves drift: each one travels the full height of its section, wandering sideways
@@ -1269,9 +1289,9 @@
         <span class="mic" style="--x0:88%;--x1:78%;--y:60%;--s:24px;--r:11deg;--t:14s;--d:-8.6s;--o:0.85"><svg focusable="false"><use href="#gold-mic" /></svg></span>
       </div>
       <div class="wrap f-in">
-        <strong>The Dialogue Behind the Business</strong>
-        <p>A podcast hosted by Jermaine · Augusta, Georgia · Launching Monday, January 18, 2027</p>
-        <p>On Spotify, Apple Podcasts, and YouTube.</p>
+        <blockquote class="f-verse">
+          <p><span class="v-line">&ldquo;Speak up for those who cannot speak for themselves; ensure</span><span class="v-line">justice for those being crushed. Yes, speak up for the poor</span><span class="v-line">and helpless, and see that they get justice.&rdquo;</span><span class="v-cite-line"><cite>&mdash; Proverbs 31:8-9, NLT</cite></span></p>
+        </blockquote>
       </div>
     </footer>
 
