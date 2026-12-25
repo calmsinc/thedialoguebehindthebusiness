@@ -24,7 +24,8 @@ on Dec 23, 2026, when an out-of-date staging copy was published).
    border — never the old JS name-card placeholder.
 2. Every guest photo is present — Dr. Tana M. Session, Greta Merritt,
    Tonya Scott, Joseph D. Smith, Martin Taylor II (Photo A only, approved
-   Dec 24, 2026) — with embedded bytes matching the
+   Dec 24, 2026, with Facebook oval to
+   facebook.com/MartinTaylorFuneralHome) — with embedded bytes matching the
    artifact's `assets/`.
 3. `og:image` still points at `og-image.jpg`, and that file is untouched.
 

@@ -11,6 +11,7 @@ checks = {
     "no JS name-card placeholder": 'class="g-name-card"' not in html,
     "five guest photos": html.count('class="guest-photo"') == 5,
     "Martin photo present": "Martin Taylor II" in html and "Martin Taylor Funeral Home" in html,
+    "Martin Facebook oval present": html.count("https://www.facebook.com/MartinTaylorFuneralHome") == 1,
     "Tana photo present": "Headshot of Dr. Tana M. Session" in html,
     "Greta photo present": "Headshot of Greta Merritt" in html,
     "Tonya photo present": "Tonya Scott, smiling" in html,
