@@ -18,11 +18,13 @@ on Dec 23, 2026, when an out-of-date staging copy was published).
 
 ## Verify before every push
 
-1. Joseph D. Smith's card is the rectangular `.g-name-card` (gold outline,
-   fine 17px repeating rings, JS / name / title inside) — never a circular
-   initials-card image.
+1. Joseph D. Smith's card uses his real headshot
+   (`assets/joseph-d-smith.jpg`, approved Dec 24, 2026) in the same
+   `.guest-photo` frame as the other guests — rounded corners, no gold
+   border — never the old JS name-card placeholder.
 2. Every guest photo is present — Dr. Tana M. Session, Greta Merritt,
-   Tonya Scott — with embedded bytes matching the artifact's `assets/`.
+   Tonya Scott, Joseph D. Smith — with embedded bytes matching the
+   artifact's `assets/`.
 3. `og:image` still points at `og-image.jpg`, and that file is untouched.
 
 Run `python3 scripts/guest-card-guard.py` in this repo before every push —
@@ -31,4 +33,4 @@ workflow version is staged at `.github/workflows/guest-card-guard.yml` in the
 canonical staging folder; the Muse GitHub App lacks workflow-write permission,
 so it could not be pushed on Dec 23, 2026.) After pushing, open the live
 Guests page (https://thedialoguebehindthebusiness.com/#guests) and confirm
-Joe's rectangular card and all guest photos before calling it done.
+Joe's headshot and all guest photos before calling it done.
