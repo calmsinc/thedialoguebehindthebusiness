@@ -10,7 +10,7 @@ checks = {
     "Joe name/title present": "Joseph D. Smith" in html and "Serial Entrepreneur" in html,
     "no JS name-card placeholder": 'class="g-name-card"' not in html,
     "six guest photos": html.count('class="guest-photo"') == 6,
-    "Jessica Coe card present": "Jessica Coe, MS, RDCS, RDMS" in html and "JC initials card for Jessica Coe" in html and "over 80 countries" in html,
+    "Jessica Coe card present": "Jessica Coe, MS, RDCS, RDMS" in html and "Portrait of Jessica Coe" in html and "over 80 countries" in html,
     "Martin photo present": "Martin Taylor II" in html and "Martin Taylor Funeral Home" in html,
     "Martin Photo B no-tie present": "hand on the brim" in html and "sweater and blazer" in html,
     "Martin Facebook oval present": html.count("https://www.facebook.com/MartinTaylorFuneralHome") == 1,
