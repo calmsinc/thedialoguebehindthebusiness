@@ -19,7 +19,10 @@
   2026, replacing the temporary JC initials card — and Justina
   Collins-Powell, assets/justina-collins-powell.jpg, added Dec 27, 2026)
   with bytes matching assets/;
-  (3) og:image still points at og-image.jpg?v=3, and the footer still
+  (3) og:image still points at og-image.jpg (clean URL, no query string —
+  the old og-image.jpg?v=3 form broke texting-app link previews; do not
+  rename it to og-card.jpg, the GitHub connector cannot push binary
+  files), and the footer still
   carries the Proverbs 31:8-9 NLT verse (footer v12, Dec 25, 2026) —
   never drop either in a publish. Run
   scripts/guest-card-guard.py in the repo before pushing — update it first
@@ -50,8 +53,8 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thedialoguebehindthebusiness.com/" />
     <meta property="og:site_name" content="The Dialogue Behind the Business" />
-    <meta property="og:image" content="https://thedialoguebehindthebusiness.com/og-image.jpg?v=3" />
-    <meta property="og:image:secure_url" content="https://thedialoguebehindthebusiness.com/og-image.jpg?v=3" />
+    <meta property="og:image" content="https://thedialoguebehindthebusiness.com/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://thedialoguebehindthebusiness.com/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -60,7 +63,7 @@
     <meta name="twitter:title" content="The Dialogue Behind the Business" />
     <meta name="twitter:description" content="Real conversations with entrepreneurs and business professionals about what building a business actually took. Hosted by Jermaine Bennett. Tentatively launching Monday, January 18, 2027, MLK Day, on Spotify, Apple Podcasts, and YouTube." />
     <meta name="twitter:url" content="https://thedialoguebehindthebusiness.com/" />
-    <meta name="twitter:image" content="https://thedialoguebehindthebusiness.com/og-image.jpg?v=3" />
+    <meta name="twitter:image" content="https://thedialoguebehindthebusiness.com/og-image.jpg" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

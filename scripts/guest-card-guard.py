@@ -22,7 +22,7 @@ checks = {
     "Greta photo present": "Headshot of Greta Merritt" in html,
     "Tonya photo present": "Tonya Scott, smiling" in html,
     "at least 7 embedded photos": html.count("data:image/jpeg;base64,") >= 7,
-    "og:image points at og-image.jpg": "thedialoguebehindthebusiness.com/og-image.jpg" in html,
+    "og:image clean og-image.jpg no query": 'content="https://thedialoguebehindthebusiness.com/og-image.jpg"' in html,
     "og-image.jpg file present": (root / "og-image.jpg").exists() and (root / "og-image.jpg").stat().st_size > 10000,
 }
 for name, ok in checks.items():
