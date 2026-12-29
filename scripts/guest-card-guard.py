@@ -9,7 +9,8 @@ checks = {
     "Joe headshot present": "Headshot of Joseph D. Smith" in html,
     "Joe name/title present": "Joseph D. Smith" in html and "Serial Entrepreneur" in html,
     "no JS name-card placeholder": 'class="g-name-card"' not in html,
-    "seven guest photos": html.count('class="guest-photo"') == 7,
+    "eight guest photos": html.count('class="guest-photo"') == 8,
+    "Myka card present": "Myka S. Taylor-McKinnon" in html and "Portrait of Myka S. Taylor-McKinnon" in html and "Healthcare IT Project Manager" in html,
     "Justina card present": "Justina Collins-Powell" in html and "Portrait of Justina Collins-Powell" in html and "Financials &amp; More by Big Jus" in html,
     "Jessica Coe card present": "Jessica Coe, MS, RDCS, RDMS" in html and "Portrait of Jessica Coe" in html and "over 80 countries" in html,
     "Martin photo present": "Martin Taylor II" in html and "Martin Taylor Funeral Home" in html,
@@ -21,7 +22,7 @@ checks = {
     "Tana photo present": "Headshot of Dr. Tana M. Session" in html,
     "Greta photo present": "Headshot of Greta Merritt" in html,
     "Tonya photo present": "Tonya Scott, smiling" in html,
-    "at least 7 embedded photos": html.count("data:image/jpeg;base64,") >= 7,
+    "at least 8 embedded photos": html.count("data:image/jpeg;base64,") >= 8,
     "og:image clean og-image.jpg no query": 'content="https://thedialoguebehindthebusiness.com/og-image.jpg"' in html,
     "og-image.jpg file present": (root / "og-image.jpg").exists() and (root / "og-image.jpg").stat().st_size > 10000,
 }
