@@ -12,7 +12,7 @@ checks = {
     "nine guest photos": html.count('class="guest-photo"') == 9,
     "Takiyah card present": "Takiyah Barnes, MHA" in html and "BarBalloonza" in html and "Luxury Balloon Artistry" in html,
     "Takiyah TikTok link": "https://www.tiktok.com/@aquariusbarnes" in html,
-    "Takiyah Facebook Bond pill": "Aquarius Bond" in html,
+    "Takiyah Facebook Barnes pill": "Facebook · Aquarius Barnes" in html and "Aquarius Bond" not in html,
     "Myka card present": "Myka S. Taylor-McKinnon" in html and "Portrait of Myka S. Taylor-McKinnon" in html and "Healthcare IT Project Manager" in html,
     "Justina card present": "Justina Collins-Powell" in html and "Portrait of Justina Collins-Powell" in html and "Financials &amp; More by Big Jus" in html,
     "Jessica Coe card present": "Jessica Coe, MS, RDCS, RDMS" in html and "Portrait of Jessica Coe" in html and "over 80 countries" in html,
