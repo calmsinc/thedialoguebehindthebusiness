@@ -8,7 +8,8 @@ html = (root / "index.html").read_text()
 checks = {
     "Joe headshot present": "Headshot of Joseph D. Smith" in html,
     "Joe name/title present": "Joseph D. Smith" in html and "Serial Entrepreneur" in html,
-    "no JS name-card placeholder": 'class="g-name-card"' not in html,
+    "no JS name-card placeholder": 'Name card for Joseph' not in html and html.count('class="g-name-card"') == 1 and 'Name card for Tonya Starks' in html,
+    "Tonya Starks card present": "Tonya Starks" in html and "MBA, University of Phoenix (2014)" in html and "The Purpose Walker Publishing" in html and "https://www.tiktok.com/@myssterytee" in html and "Facebook · Tonya Starks" in html,
     "nine guest photos": html.count('class="guest-photo"') == 9,
     "Takiyah card present": "Takiyah Barnes, MHA" in html and "BarBalloonza" in html and "Luxury Balloon Artistry" in html,
     "Takiyah TikTok link": "https://www.tiktok.com/@aquariusbarnes" in html,
