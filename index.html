@@ -1648,7 +1648,7 @@
         });
       });
 
-      // Guest form -> emailed to Jermaine via FormSubmit, with Web3Forms as backup
+      // Guest form -> emailed to Jermaine via FormSubmit
       var form = document.getElementById('guest-form');
       var pitchOut = document.getElementById('pitch-out');
       var pitchText = document.getElementById('pitch-text');
@@ -1719,7 +1719,7 @@
           isSending = false;
           submitBtn.disabled = false;
           submitBtn.textContent = originalLabel;
-          // Both services failed — don't claim it went through. Keep their text so they can email it directly.
+          // Sending failed — don't claim it went through. Keep their text so they can email it directly.
           formError.textContent = 'Your inquiry couldn\u2019t be sent just now. Your text is saved below — copy it and email it to thedialoguebehindthebusiness@gmail.com, or try sending again.';
           formError.classList.add('show');
           pitchHeading.textContent = 'Your inquiry is ready to email';
@@ -1729,7 +1729,6 @@
           pitchOut.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        // First try: FormSubmit
         fetch('https://formsubmit.co/ajax/thedialoguebehindthebusiness@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1747,31 +1746,7 @@
         }).then(function (res) {
           if (!res.ok) throw new Error('FormSubmit request failed');
           return res.json().catch(function () { return {}; });
-        }).then(onSent).catch(function () {
-          // Backup: Web3Forms, with the same fields
-          return fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              'access_key': '53b5c841-40e4-4ad8-ade9-05862ef5ffe8',
-              'email': 'thedialoguebehindthebusiness@gmail.com',
-              'subject': 'New guest inquiry — The Dialogue Behind the Business',
-              'from_name': name,
-              'replyto': email,
-              'Name': name,
-              'Email': email,
-              'Business': biz || '—',
-              'Story': story,
-              'Website or social link': link || '—'
-            })
-          }).then(function (res) {
-            if (!res.ok) throw new Error('Web3Forms request failed');
-            return res.json().catch(function () { return {}; });
-          }).then(function (data) {
-            if (data && data.success === false) throw new Error('Web3Forms request failed');
-            onSent();
-          }).catch(onFailed);
-        });
+        }).then(onSent).catch(onFailed);
       });
 
       document.getElementById('pitch-copy').addEventListener('click', function () {
