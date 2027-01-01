@@ -630,6 +630,45 @@
       .faq-item p { color: var(--ink-soft); font-size: .98rem; overflow-wrap: anywhere; }
       .faq-item a { color: var(--purple); font-weight: 800; }
 
+      /* Accessibility — its own page, reached by the lone footer link.
+         Deliberately unbulky: one heading, one short paragraph. */
+      #accessibility { background: var(--tint); }
+      .accessibility-copy { max-width: 44em; }
+      .accessibility-copy p { color: var(--ink-soft); font-size: 1.06rem; }
+      .accessibility-copy p a { color: var(--purple); font-weight: 800; }
+      .accessibility-copy .btn { margin-top: 24px; }
+
+      /* Episode transcript — one clean line under the episode that opens
+         the transcript in place on the same page, and closes it again.
+         Reusable under every episode once transcripts publish. */
+      .transcript { margin-top: 8px; }
+      .transcript-toggle {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 8px 2px;
+        background: none; border: 0; cursor: pointer;
+        font-family: inherit; font-size: .98rem; font-weight: 800;
+        color: #ffe9b0; text-decoration: underline;
+        text-decoration-color: var(--gold); text-underline-offset: 4px;
+      }
+      .transcript-toggle:hover, .transcript-toggle:focus-visible { color: var(--ink); }
+      .transcript-toggle svg {
+        width: 16px; height: 16px; fill: none; flex: 0 0 auto;
+        stroke: currentColor; stroke-width: 2.5;
+        stroke-linecap: round; stroke-linejoin: round;
+        transition: transform .2s ease;
+      }
+      .transcript-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .transcript-panel {
+        margin-top: 6px; padding: 18px;
+        background: var(--sky); border-radius: 14px;
+      }
+      .transcript-panel[hidden] { display: none; }
+      .transcript-panel p { color: var(--sky-ink); font-size: .98rem; }
+      .transcript-panel p + p { margin-top: 12px; }
+      @media (prefers-reduced-motion: reduce) {
+        .transcript-toggle svg { transition: none; }
+      }
+
       footer {
         background: linear-gradient(180deg, var(--navy), var(--navy-deep));
         border-top: 3px solid var(--gold);
@@ -657,6 +696,16 @@
       footer .f-verse .v-line { display: block; white-space: nowrap; text-align: center; }
       footer .f-verse cite { font-style: normal; font-weight: 700; font-size: 1em; color: var(--gold); opacity: .95; white-space: nowrap; }
       footer .f-verse .v-cite-line { display: block; text-align: center; margin-top: 6px; }
+      /* Accessibility stands alone in the footer — the other pages are
+         already linked at the top, so no footer nav beside it. */
+      footer .f-accessibility { text-align: center; margin-top: 14px; }
+      footer .f-accessibility a {
+        display: inline-flex; align-items: center; min-height: 44px;
+        padding: 8px 14px; font-weight: 800; font-size: .95rem;
+        color: #ffe9b0; text-decoration: underline;
+        text-decoration-color: var(--gold); text-underline-offset: 4px;
+      }
+      footer .f-accessibility a:hover, footer .f-accessibility a:focus-visible { color: var(--ink); }
 
       /* Little gold mics drifting freely across the whole page — hero plaque included, then every section,
          the way leaves drift: each one travels the full height of its section, wandering sideways
@@ -730,6 +779,8 @@
         .g-bio[data-expanded="false"] .g-bio-lead { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
         .g-bio-rest[hidden] { display: grid; }
         .g-bio-toggle { display: none; }
+        .transcript-panel[hidden] { display: block; }
+        .transcript-toggle { display: none; }
       </style>
     </noscript>
   </head>
@@ -953,6 +1004,16 @@
             <h3>Solo episodes with Jermaine</h3>
             <p>Straight-talk episodes from the host between guest conversations — starting with “Why I started this.”</p>
             <span class="soon-badge">First solo episode — January 18, 2027</span>
+            <div class="transcript">
+              <button type="button" class="transcript-toggle" aria-expanded="false" aria-controls="transcript-episode-1">
+                <span class="transcript-toggle-label">Read the transcript</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div class="transcript-panel" id="transcript-episode-1" hidden>
+                <p><strong>Episode 1 — “Why I started this.”</strong></p>
+                <p>The full written transcript will be posted here, under the episode, when it publishes — tentatively Monday, January 18, 2027, MLK Day. Every episode after it will carry its transcript in this same spot.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1433,6 +1494,27 @@
       </div>
     </section>
 
+    <!-- ACCESSIBILITY — its own page, reached by the lone footer link -->
+    <section id="accessibility" class="has-mics page" tabindex="-1">
+      <div class="mic-field" aria-hidden="true">
+        <span class="mic" style="--x0:6%;--x1:20%;--y:8%;--s:33px;--r:10deg;--t:24s;--d:-2.2s;--o:0.95"><svg focusable="false"><use href="#gold-mic" /></svg></span>
+        <span class="mic" style="--x0:52%;--x1:66%;--y:16%;--s:31px;--r:8deg;--t:25s;--d:-4.4s;--o:0.9"><svg focusable="false"><use href="#gold-mic" /></svg></span>
+        <span class="mic" style="--x0:90%;--x1:77%;--y:22%;--s:34px;--r:12deg;--t:23s;--d:-5.6s;--o:0.95"><svg focusable="false"><use href="#gold-mic" /></svg></span>
+        <span class="mic" style="--x0:22%;--x1:36%;--y:76%;--s:28px;--r:-8deg;--t:21s;--d:-15.8s;--o:0.85"><svg focusable="false"><use href="#gold-mic" /></svg></span>
+        <span class="mic" style="--x0:60%;--x1:74%;--y:88%;--s:30px;--r:9deg;--t:22s;--d:-19.2s;--o:0.88"><svg focusable="false"><use href="#gold-mic" /></svg></span>
+      </div>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-tag tag-gold">Accessibility</span>
+          <h2>Every episode, every listener.</h2>
+        </div>
+        <div class="accessibility-copy">
+          <p>Every episode publishes with captions on YouTube and a full written transcript on this website. If you need anything else to follow the conversation, <a href="mailto:thedialoguebehindthebusiness@gmail.com">contact us</a> and we will work it out with you.</p>
+          <a class="btn btn-outline" href="mailto:thedialoguebehindthebusiness@gmail.com">Email the show</a>
+        </div>
+      </div>
+    </section>
+
     <footer class="has-mics">
       <div class="mic-field" aria-hidden="true">
         <span class="mic" style="--x0:8%;--x1:20%;--y:10%;--s:26px;--r:-10deg;--t:15s;--d:-3.0s;--o:0.9"><svg focusable="false"><use href="#gold-mic" /></svg></span>
@@ -1443,6 +1525,7 @@
         <blockquote class="f-verse">
           <p><span class="v-line">&ldquo;Speak up for those who cannot speak for themselves; ensure</span><span class="v-line">justice for those being crushed. Yes, speak up for the poor</span><span class="v-line">and helpless, and see that they get justice.&rdquo;</span><span class="v-cite-line"><cite>&mdash; Proverbs 31:8-9, NLT</cite></span></p>
         </blockquote>
+        <p class="f-accessibility"><a href="#accessibility">Accessibility</a></p>
       </div>
     </footer>
 
@@ -1461,7 +1544,8 @@
           guests: 'Guests \u2014 The Dialogue Behind the Business',
           faq: 'Questions \u2014 The Dialogue Behind the Business',
           follow: 'Follow & Contact \u2014 The Dialogue Behind the Business',
-          guest: 'Be a Guest \u2014 The Dialogue Behind the Business'
+          guest: 'Be a Guest \u2014 The Dialogue Behind the Business',
+          accessibility: 'Accessibility \u2014 The Dialogue Behind the Business'
         };
         function showPage(id, moveFocus) {
           if (!titles.hasOwnProperty(id)) id = 'home';
@@ -1532,6 +1616,19 @@
           if (bio) bio.setAttribute('data-expanded', String(!expanded));
           if (rest) rest.hidden = expanded;
           btn.querySelector('.g-bio-toggle-label').textContent = expanded ? 'Read more' : 'Read less';
+        });
+      });
+
+      // Episode transcripts: Read the transcript opens the transcript in
+      // place under the episode; tapping again closes it. Generic — every
+      // .transcript-toggle gets the same behavior.
+      document.querySelectorAll('.transcript-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = document.getElementById(btn.getAttribute('aria-controls'));
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) panel.hidden = expanded;
+          btn.querySelector('.transcript-toggle-label').textContent = expanded ? 'Read the transcript' : 'Close the transcript';
         });
       });
 
